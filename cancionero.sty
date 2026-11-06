@@ -1,40 +1,75 @@
 % =============================================================================
 %  cancionero.sty
 % -----------------------------------------------------------------------------
-%  Macros propias del cancionero (lo que NO viene del paquete "songs").
+%  Macros propias del cancionero, es decir, todo lo que NO viene del paquete
+%  "songs". Se carga desde source.tex con \usepackage{cancionero}.
 %
-%  - Parámetros de estilo: se definen aquí con un valor por defecto. Para
-%    cambiarlos, NO se edita este fichero: se usa \renewcommand en
-%    content/styles/style.tex (o en el style_<lista>.tex de un listado).
-%  - Macros para usar dentro de las canciones.
-%  - Funcionamiento interno: no hace falta tocarlo para cambiar la apariencia.
+%  Contiene tres bloques:
+%    1. Parámetros de estilo: se definen aquí con un valor por defecto. Para
+%       cambiarlos NO se edita este fichero: se sobrescriben en
+%       content/styles/style.tex (o en el style_<lista>.tex de un listado).
+%    2. Macros para usar dentro de los ficheros de canciones.
+%    3. Funcionamiento interno: no hace falta tocarlo para cambiar la
+%       apariencia del cancionero.
+%
+%  Nota sobre los nombres con @ (\cancionero@..., \SB@...): son macros
+%  internas. Dentro de un .sty el carácter @ se puede usar en nombres de
+%  macros; en un documento normal no, y así no chocan con las del usuario.
+%  Las \SB@... son internas del paquete "songs".
 % =============================================================================
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{cancionero}[2026/11/06 Macros del Cancionero Pastoral SAFA]
 
-\RequirePackage{xcolor}
-\RequirePackage{hyperref}
-\RequirePackage{songs}
+% Paquetes de los que dependen estas macros. Si source.tex ya los ha cargado
+% (con sus opciones, p. ej. songs con [chorded]), aquí no se vuelven a cargar.
+\RequirePackage{xcolor}     % colores (\songtitlecolor)
+\RequirePackage{hyperref}   % enlaces del índice a cada canción
+\RequirePackage{songs}      % el paquete de cancioneros en sí
 
 
-%% ---- Parámetros de estilo (valores por defecto) -----------------------------
-\newcommand{\songtitlecolor}{black}     % color del título de cada canción
-\newlength{\plainversesep}              % espacio extra antes de una estrofa/estribillo
-\setlength{\plainversesep}{0pt}         %   sin acordes (compensa la línea de acordes que no tiene)
-\newlength{\songcolumnsep}              % separación entre columnas de canciones
-\setlength{\songcolumnsep}{0pt}         %   (0pt = usar \columnsep)
+%% ---- 1. Parámetros de estilo (valores por defecto) --------------------------
+% Color del título de cada canción. Se usa en \makeprelude (style.tex).
+% Se cambia con \renewcommand{\songtitlecolor}{<color>}.
+\newcommand{\songtitlecolor}{black}
+
+% Espacio extra antes de una estrofa o estribillo sin acordes (ver
+% \beginplainverse más abajo). Compensa la línea de acordes que no tiene.
+% Se cambia con \setlength{\plainversesep}{<medida>}.
+\newlength{\plainversesep}
+\setlength{\plainversesep}{0pt}
+
+% Hueco entre las columnas de canciones, independiente del ancho de columna
+% (ver "Separación entre columnas de canciones" más abajo). 0pt significa
+% "usar \columnsep", que es el comportamiento normal de "songs".
+% Se cambia con \setlength{\songcolumnsep}{<medida>}.
+\newlength{\songcolumnsep}
+\setlength{\songcolumnsep}{0pt}
 
 
-%% ---- Macros para usar dentro de las canciones -------------------------------
-% Estrofas y estribillos sin acordes. Se usan igual que \beginverse ...
-% \endverse y \beginchorus ... \endchorus (también \beginplainverse*), pero
-% sin imprimir los acordes de ese bloque. Al cerrar el bloque se restaura el
-% estado anterior: en la versión sin acordes del cancionero no los activa.
+%% ---- 2. Macros para usar dentro de las canciones ----------------------------
+% Estrofas y estribillos sin acordes:
+%   \beginplainverse  ... \endplainverse    en lugar de \beginverse  ... \endverse
+%   \beginplainchorus ... \endplainchorus   en lugar de \beginchorus ... \endchorus
+% Funcionan igual que los originales (también \beginplainverse*), pero no
+% imprimen los acordes de ese bloque aunque estén escritos con \[...]. Se usan
+% típicamente en las estrofas que repiten la música de otra anterior.
 %
-% \ifchordedbeforeplain indica si había acordes antes de abrir el bloque. Sirve
-% para recuperarlos a mitad de un bloque sin acordes sin activarlos en la
-% versión sin acordes:  \ifchordedbeforeplain\chordson\fi
+% Antes del bloque se añade el espacio \plainversesep. Al cerrarlo se deja
+% todo como estaba: si había acordes se vuelven a activar, y si no (versión
+% sin acordes del cancionero) se quedan desactivados.
+%
+% \ifchordedbeforeplain indica si había acordes antes de abrir el bloque. Se
+% puede usar para recuperar los acordes a mitad de un bloque sin acordes, sin
+% activarlos por error en la versión sin acordes:
+%   \beginplainverse
+%     Verso sin acordes
+%     \ifchordedbeforeplain\chordson\fi
+%     Verso \[Do]con acordes
+%   \endplainverse
 \newif\ifchordedbeforeplain
+
+% Apertura común de los bloques sin acordes: guarda si había acordes, añade
+% el espacio extra (solo si los había) y los desactiva.
 \newcommand{\cancionero@plainon}{%
     \ifchorded
         \chordedbeforeplaintrue
@@ -44,18 +79,33 @@
     \fi
     \chordsoff
 }
+% Cierre común: vuelve a activar los acordes solo si estaban activos al abrir.
 \newcommand{\cancionero@plainoff}{%
     \ifchordedbeforeplain\chordson\fi
 }
+
 \newcommand{\beginplainverse}{\cancionero@plainon\beginverse}
 \newcommand{\beginplainchorus}{\cancionero@plainon\beginchorus}
-% (\newcommand no admite nombres que empiecen por \end, de ahí el \def)
+% Los cierres se definen con \def porque \newcommand no admite nombres que
+% empiecen por "\end" (LaTeX los reserva para los entornos).
 \def\endplainverse{\endverse\cancionero@plainoff}
 \def\endplainchorus{\endchorus\cancionero@plainoff}
 
 
-%% ---- Funcionamiento interno -------------------------------------------------
-% Enlaces desde los índices hasta cada canción
+%% ---- 3. Funcionamiento interno ----------------------------------------------
+% Enlaces desde los índices hasta cada canción.
+% "songs" llama a \songtarget al empezar cada canción para crear el destino
+% del enlace, y a \songlink en cada entrada del índice para enlazar a él:
+%   \songtarget{nivel}{nombre}: #1 = nivel de marcador del PDF (1 aquí),
+%                               #2 = nombre del destino (p. ej. "song1-21").
+%   \songlink{destino}{texto}:  #1 = destino al que enlazar (p. ej.
+%                               "song1-21.1"), #2 = texto enlazado ("21 (Pag. 14)").
+% Por defecto "songs" crea además un marcador del PDF (la lista lateral del
+% visor) por cada canción. Esta versión crea solo el destino del enlace, sin
+% marcador. El índice enlaza a "<nombre>.1", que es el nombre que habría
+% tenido el marcador de nivel 1; por eso el destino se crea como "#2.1".
+% Las líneas \typeout escriben cada destino y enlace en el log de compilación
+% (source.log); son solo para depurar y no afectan al PDF.
 \renewcommand{\songtarget}[2]{
 	\typeout{SONGTARGET: param1 = #1 , param2 = #2}%
 	\hypertarget{#2.1}{\relax}
@@ -65,10 +115,19 @@
 	\hyperlink{#1}{#2}
 }
 
-% Separación entre columnas de canciones (\songcolumnsep). "songs" calcula el
-% ancho de las columnas con \columnsep al empezar cada entorno songs; justo
-% después se aplica \songcolumnsep, que solo afecta al hueco entre columnas.
-% El cambio es local al entorno songs: el índice sigue usando \columnsep.
+% Separación entre columnas de canciones (\songcolumnsep).
+% "songs" calcula el ancho de las columnas con \columnsep cada vez que se
+% llama a \songcolumns, cosa que hace al empezar el documento y al empezar
+% cada entorno songs. Aquí se envuelve \songcolumns para que, justo después
+% de ese cálculo, \columnsep pase a valer \songcolumnsep. Así el ancho de
+% columna se calcula con \columnsep, pero el hueco que se deja al montar la
+% página es \songcolumnsep.
+%   - \let guarda la versión original de \songcolumns para llamarla dentro.
+%   - \ifSB@preamble: en el preámbulo no se cambia nada (para que el índice,
+%     que va fuera de los entornos songs, siga usando \columnsep).
+%   - \z@ es 0pt: solo se aplica si \songcolumnsep es mayor que 0pt.
+% El cambio es local: al cerrar cada entorno songs, \columnsep recupera su
+% valor.
 \let\cancionero@songcolumns\songcolumns
 \renewcommand{\songcolumns}[1]{%
     \cancionero@songcolumns{#1}%
@@ -77,6 +136,8 @@
     \fi
 }
 
-% Guarda el último número de canción de un listado para que el siguiente
-% continúe la numeración desde ahí
+% Contador auxiliar para la numeración continua entre listados. Cada entorno
+% songs empieza a numerar desde 1, así que en mainmatter.tex se guarda aquí
+% el número de la última canción de un listado (\setcounter{lastValue}...)
+% y el siguiente listado arranca desde él (\setcounter{songnum}{\thelastValue}).
 \newcounter{lastValue}

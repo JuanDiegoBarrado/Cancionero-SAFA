@@ -1,34 +1,66 @@
 % =============================================================================
 %  ESTILO GENERAL DEL CANCIONERO
 % -----------------------------------------------------------------------------
-%  Parámetros de apariencia editables. Se aplican a todo el documento.
-%  Cada listado de canciones tiene su propio fichero style_<lista>.tex, que se
-%  carga dentro de su sección y sobrescribe aquí solo lo que cambie.
+%  Parámetros de apariencia editables. Se cargan en el preámbulo de source.tex
+%  y se aplican a todo el documento. Cada listado de canciones tiene además su
+%  propio fichero style_<lista>.tex, que se carga dentro de su sección y
+%  sobrescribe aquí solo lo que cambie para ese listado.
 %
-%  Los comandos de canciones son los del paquete "songs" sin renombrar:
-%  su documentación (texdoc songs) explica todas las opciones disponibles.
+%  Hay tres tipos de parámetros:
+%    - De LaTeX y sus paquetes (geometry, titlesec, hyperref).
+%    - Del paquete "songs": se usan con su nombre original, sin renombrar. Su
+%      documentación (texdoc songs) explica todas las opciones disponibles.
+%    - Propios del cancionero (\songtitlecolor, \plainversesep,
+%      \songcolumnsep): definidos con su valor por defecto en cancionero.sty.
+%
+%  Unidades: pt = punto (1/72 de pulgada, ~0,35 mm), cm = centímetro.
+%  El tamaño de papel (A4) y de letra base (10pt) se fijan en \documentclass,
+%  en source.tex.
 % =============================================================================
 
 
 %% ---- Página -----------------------------------------------------------------
-\geometry{top=2.5cm, bottom=2.5cm, left=1cm, right=1cm}  % márgenes
+% Márgenes de la página. El ancho de texto resultante (\textwidth) es el ancho
+% del papel menos los márgenes izquierdo y derecho: 21cm - 1cm - 1cm = 19cm.
+\geometry{top=2.5cm, bottom=2.5cm, left=1cm, right=1cm}
+% Estilo de página: "plain" = número de página centrado abajo, sin cabecera.
 \pagestyle{plain}
-\setlength{\parskip}{0.35cm}            % espacio entre párrafos
-\setlength{\parindent}{0cm}             % sangría
-\clubpenalty=10000                      % evitar líneas huérfanas
-\widowpenalty=10000                     % evitar líneas viudas
+% Espacio vertical entre párrafos y sangría de la primera línea. Afectan a los
+% textos normales (agradecimientos, epílogo...), no a las canciones, que
+% tienen sus propios parámetros de espaciado más abajo.
+\setlength{\parskip}{0.35cm}
+\setlength{\parindent}{0cm}
+% Penalizaciones para evitar que un párrafo deje una sola línea suelta:
+%   \clubpenalty  -> línea huérfana: la primera línea de un párrafo sola al
+%                    final de una página.
+%   \widowpenalty -> línea viuda: la última línea de un párrafo sola al
+%                    principio de una página.
+% 10000 significa "prohibido"; 0 significa "da igual".
+\clubpenalty=10000
+\widowpenalty=10000
 
 
-%% ---- Títulos de partes, capítulos y secciones -------------------------------
+%% ---- Títulos de partes, capítulos y secciones (paquete titlesec) ------------
+% \titlespacing*{comando}{sangría izquierda}{espacio antes}{espacio después}
+% \part se usa para la portada de cada listado de canciones (General, Misa...).
 \titlespacing*{\part}{0pt}{0pt}{40pt}
 \titlespacing*{\chapter}{0pt}{0pt}{40pt}
+% \titleformat{comando}[forma]{formato}{etiqueta}{separación}{código antes}[código después]
+%   - formato:  letra aplicada al título.
+%   - etiqueta: número del capítulo/sección. Vacío = sin numeración.
+%   - #1:       texto del título. \uppercase lo pone en mayúsculas y \uline
+%               lo subraya (paquete ulem).
+%   - [\titlerule]: línea horizontal debajo del título.
 \titleformat{\chapter}[hang]{\normalfont\huge\bfseries}{}{0pt}{\Huge \uppercase{#1}}[\titlerule]
 \titleformat{\section}{\normalfont\Large\bfseries}{}{0pt}{\uppercase{#1}}
 \titleformat{\subsection}{\normalfont\large\bfseries}{}{0pt}{\uline{#1}}
 \titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{}{0pt}{#1}
 
 
-%% ---- Enlaces ----------------------------------------------------------------
+%% ---- Enlaces (paquete hyperref) ---------------------------------------------
+% Color del texto de los enlaces del PDF:
+%   urlcolor  -> enlaces externos (páginas web, correo electrónico).
+%   linkcolor -> enlaces internos (por ejemplo, del índice a cada canción).
 \hypersetup{
     urlcolor=red,
     linkcolor=blue,
@@ -36,31 +68,80 @@
 
 
 %% ---- Índices de canciones ---------------------------------------------------
-\indexsongsas{canciones}{\thesongnum\ (Pag.\ \thepage)}     % formato de cada entrada: número (página)
+% Lo que aparece a la derecha de cada título en el índice. Aquí: número de la
+% canción y página, p. ej. "21 (Pag. 14)". Se indica por separado para cada
+% índice (los nombres "canciones" y "aclamaciones" se crean con \newindex en
+% source.tex). Debe ser texto sin formato (sin negritas, colores, etc.).
+\indexsongsas{canciones}{\thesongnum\ (Pag.\ \thepage)}
 \indexsongsas{aclamaciones}{\thesongnum\ (Pag.\ \thepage)}
-\renewcommand{\idxtitlefont}{\large}    % letra de los títulos en el índice
-\renewcommand{\idxrefsfont}{\Large}     % letra de los números/páginas en el índice
+% Letra de los títulos de canción en el índice.
+\renewcommand{\idxtitlefont}{\large}
+% Letra de la parte derecha de cada entrada del índice (número y página).
+\renewcommand{\idxrefsfont}{\Large}
+% Palabras iniciales que el índice pasa al final del título para ordenarlo por
+% la palabra siguiente. Por defecto son las inglesas "A" y "The", con lo que
+% "A tu lado Señor" saldría como "Tu lado Señor, A" (en la T). Con el
+% argumento vacío no se mueve ninguna palabra. Para mover, por ejemplo, "El" y
+% "La", se escribiría \titleprefixword{El} y \titleprefixword{La}.
+\titleprefixword{}
 
 
 %% ---- Canciones: disposición -------------------------------------------------
-\columnsep=10pt                         % separación entre columnas del índice; también fija el
-                                        %   ancho de las columnas de canciones: (ancho página - \columnsep) / 2
-\setlength{\songcolumnsep}{1cm}         % separación entre columnas de canciones. Si es mayor que \columnsep,
-                                        %   la columna derecha invade el margen derecho (maquetado heredado:
-                                        %   las imágenes de layout/locations.json están colocadas para él)
-\songcolumns{2}                         % número de columnas
-\songpos{2}                             % criterio de colocación de canciones en la página (0-3)
-\setlength{\cbarwidth}{0pt}             % barra lateral de los estribillos (0 = sin barra)
-\setlength{\sbarheight}{0pt}            % línea separadora entre canciones (0 = sin línea)
-\noversenumbers                         % sin numeración de estrofas
+% Separación entre columnas. Se usa en dos sitios:
+%   - Como hueco entre las columnas de los índices.
+%   - Para calcular el ancho de las columnas de canciones:
+%       ancho de columna = (\textwidth - \columnsep) / número de columnas
+\columnsep=10pt
+% Hueco real entre las columnas de canciones (parámetro propio, ver
+% cancionero.sty). Solo cambia el hueco, no el ancho de las columnas: si es
+% mayor que \columnsep, la columna derecha se desplaza e invade el margen
+% derecho. Es el maquetado heredado (1cm de hueco con columnas calculadas para
+% 10pt) y las imágenes de layout/locations.json están colocadas para él.
+% Para que las columnas queden justo dentro de los márgenes: \columnsep=1cm y
+% \songcolumnsep a 0pt (0pt = usar \columnsep).
+\setlength{\songcolumnsep}{1cm}
+% Número de columnas de canciones por página.
+\songcolumns{2}
+% Cómo de agresivamente se mueven las canciones a la siguiente columna o
+% página para que no queden partidas:
+%   3 (por defecto en "songs") -> evita cortes de columna, de página y pasos
+%                                 de página dentro de una canción.
+%   2 -> evita cortes de página y pasos de página, pero permite que una
+%        canción continúe en la columna siguiente.
+%   1 -> solo evita pasos de página (tener que pasar la hoja a mitad de canción).
+%   0 -> no mueve las canciones: empiezan justo donde termina la anterior.
+\songpos{2}
+% Grosor de la línea vertical a la izquierda de los estribillos (0pt = sin línea).
+\setlength{\cbarwidth}{0pt}
+% Grosor de la línea horizontal entre canciones consecutivas (0pt = sin línea).
+\setlength{\sbarheight}{0pt}
+% No numerar las estrofas.
+\noversenumbers
 
 
 %% ---- Canciones: tipografía --------------------------------------------------
-\renewcommand{\lyricfont}{\fontspec{Arial}}     % letra de las canciones
-\renewcommand{\chorusfont}{\bf}                 % letra de los estribillos
-\renewcommand{\songtitlecolor}{Blue}            % color del título de cada canción
+% Letra de las canciones.
+\renewcommand{\lyricfont}{\fontspec{Arial}}
+% Letra de los estribillos, que se aplica encima de \lyricfont. Ojo: \bf pone
+% negrita y además vuelve a la letra por defecto del documento, por eso los
+% estribillos no salen en Arial sino en la letra con serifa del documento.
+% Para estribillos en Arial negrita se usaría \bfseries en lugar de \bf.
+\renewcommand{\chorusfont}{\bf}
+% Color del título de cada canción (parámetro propio, ver cancionero.sty).
+% Los nombres de colores disponibles son los de xcolor con la opción dvipsnames
+% (Blue, Mahogany, ForestGreen...).
+\renewcommand{\songtitlecolor}{Blue}
 
-% Cabecera de cada canción: "N. Título", títulos alternativos y línea inferior
+% Cabecera de cada canción (comando de "songs"). Dibuja, en este orden:
+%   - \resettitles: prepara el primer título de la canción en \songtitle.
+%   - \vspace{5pt}: espacio por encima del título.
+%   - El título como "N. Título", en grande, negrita y \songtitlecolor.
+%   - \nexttitle\foreachtitle{...}: los títulos alternativos, si la canción
+%     tiene más de uno, cada uno entre paréntesis en su propia línea.
+%   - \extendprelude: autores ("by=" en \beginsong) y citas bíblicas, si hay.
+%   - \rule{ancho}{grosor}: línea bajo la cabecera. Dentro de las canciones
+%     \columnsep vale \songcolumnsep (1cm), así que la línea mide
+%     (19cm - 1cm) / 2 = 9cm, algo menos que la columna.
 \renewcommand\makeprelude{
     \resettitles
     \vspace{5pt}
@@ -72,10 +153,24 @@
 
 
 %% ---- Canciones: espaciado ---------------------------------------------------
-\versesep=16pt                          % separación entre estrofas
-\setlength{\plainversesep}{16pt}        % espacio extra antes de estrofas/estribillos sin acordes
-\baselineadj=+8pt plus 1pt minus 0pt    % separación entre versos
-\renewcommand{\clineparams}{            % separación entre acorde y verso
+% Espacio vertical entre estrofas y estribillos.
+\versesep=16pt
+% Espacio extra antes de las estrofas y estribillos sin acordes (los de
+% \beginplainverse / \beginplainchorus). Compensa la línea de acordes que no
+% tienen, para que no queden más pegados al bloque anterior. Parámetro propio,
+% ver cancionero.sty. No se aplica en la versión sin acordes del cancionero.
+\setlength{\plainversesep}{16pt}
+% Ajuste de la distancia entre versos consecutivos, que "songs" calcula según
+% el tamaño de la letra y de los acordes. Se suma a ese cálculo:
+%   +8pt      -> 8pt más de separación entre versos.
+%   plus 1pt  -> se puede estirar hasta 1pt más para cuadrar las columnas.
+%   minus 0pt -> nunca se encoge.
+\baselineadj=+8pt plus 1pt minus 0pt
+% Separación entre la línea de acordes y el verso que va debajo:
+%   \baselineskip  -> distancia entre la base de los acordes y la base del verso.
+%   \lineskiplimit -> si quedan a menos de esta distancia...
+%   \lineskip      -> ...se separan como mínimo esta cantidad.
+\renewcommand{\clineparams}{
     \baselineskip=14pt
     \lineskiplimit=1pt
     \lineskip=1pt
@@ -83,10 +178,23 @@
 
 
 %% ---- Acordes ----------------------------------------------------------------
+% Permite que un acorde largo quede encima de varias palabras cortas en lugar
+% de separarlas para hacerle hueco. El verso queda más compacto, aunque puede
+% ser menos claro sobre qué palabra va cada acorde.
 \MultiwordChords
-\renewcommand{\printchord}[1]{\color{Blue}\fontspec{Arial}\small #1}   % aspecto de los acordes
-\notenamesin{La}{Si}{Do}{Re}{Mi}{Fa}{Sol}       % nombres de notas usados en los ficheros
-\notenamesout{La}{Si}{Do}{Re}{Mi}{Fa}{Sol}      % nombres de notas que se imprimen
+% Aspecto de los acordes: color, letra y tamaño. #1 es el texto del acorde.
+\renewcommand{\printchord}[1]{\color{Blue}\fontspec{Arial}\small #1}
+% Nombres de las notas, en el orden A B C D E F G del cifrado americano:
+%   \notenamesin  -> cómo están escritas en los ficheros de canciones.
+%   \notenamesout -> cómo se imprimen.
+% Al ser iguales no se traduce nada, pero así "songs" reconoce los nombres
+% en español como notas (necesario, p. ej., para transponer o para dibujar
+% sostenidos y bemoles tras la nota). Para escribir las canciones en cifrado
+% americano e imprimirlas en español: \notenamesin{A}{B}{C}{D}{E}{F}{G}.
+\notenamesin{La}{Si}{Do}{Re}{Mi}{Fa}{Sol}
+\notenamesout{La}{Si}{Do}{Re}{Mi}{Fa}{Sol}
+% Símbolo del sostenido. Por defecto "songs" pone un # pequeño elevado; aquí
+% se usa un # normal, a la altura del texto.
 \renewcommand{\sharpsymbol}{\#}
-\renewcommand{\capo}[1]{\textbf{Cejilla: #1}}   % texto de la indicación de cejilla
-\titleprefixword{}
+% Texto que imprime \capo{N} en una canción. Por defecto "songs" pone "capo N".
+\renewcommand{\capo}[1]{\textbf{Cejilla: #1}}
