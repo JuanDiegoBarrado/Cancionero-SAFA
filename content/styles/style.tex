@@ -43,7 +43,11 @@
 
 
 %% ---- Canciones: disposición -------------------------------------------------
-\columnsep=1cm                          % separación entre columnas (antes de \songcolumns)
+\columnsep=10pt                         % separación entre columnas del índice; también fija el
+                                        %   ancho de las columnas de canciones: (ancho página - \columnsep) / 2
+\setlength{\songcolumnsep}{1cm}         % separación entre columnas de canciones. Si es mayor que \columnsep,
+                                        %   la columna derecha invade el margen derecho (maquetado heredado:
+                                        %   las imágenes de layout/locations.json están colocadas para él)
 \songcolumns{2}                         % número de columnas
 \songpos{2}                             % criterio de colocación de canciones en la página (0-3)
 \setlength{\cbarwidth}{0pt}             % barra lateral de los estribillos (0 = sin barra)

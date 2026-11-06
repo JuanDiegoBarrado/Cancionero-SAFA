@@ -21,6 +21,8 @@
 \newcommand{\songtitlecolor}{black}     % color del título de cada canción
 \newlength{\plainversesep}              % espacio extra antes de una estrofa/estribillo
 \setlength{\plainversesep}{0pt}         %   sin acordes (compensa la línea de acordes que no tiene)
+\newlength{\songcolumnsep}              % separación entre columnas de canciones
+\setlength{\songcolumnsep}{0pt}         %   (0pt = usar \columnsep)
 
 
 %% ---- Macros para usar dentro de las canciones -------------------------------
@@ -61,6 +63,18 @@
 \renewcommand{\songlink}[2]{
 	\typeout{SONGLINK: param1 = #1 , param2 = #2}%
 	\hyperlink{#1}{#2}
+}
+
+% Separación entre columnas de canciones (\songcolumnsep). "songs" calcula el
+% ancho de las columnas con \columnsep al empezar cada entorno songs; justo
+% después se aplica \songcolumnsep, que solo afecta al hueco entre columnas.
+% El cambio es local al entorno songs: el índice sigue usando \columnsep.
+\let\cancionero@songcolumns\songcolumns
+\renewcommand{\songcolumns}[1]{%
+    \cancionero@songcolumns{#1}%
+    \ifSB@preamble\else
+        \ifdim\songcolumnsep>\z@ \columnsep=\songcolumnsep \fi
+    \fi
 }
 
 % Guarda el último número de canción de un listado para que el siguiente
