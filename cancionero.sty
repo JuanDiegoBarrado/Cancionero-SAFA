@@ -28,18 +28,22 @@
 % \endverse y \beginchorus ... \endchorus (también \beginplainverse*), pero
 % sin imprimir los acordes de ese bloque. Al cerrar el bloque se restaura el
 % estado anterior: en la versión sin acordes del cancionero no los activa.
-\newif\ifcancionero@waschorded
+%
+% \ifchordedbeforeplain indica si había acordes antes de abrir el bloque. Sirve
+% para recuperarlos a mitad de un bloque sin acordes sin activarlos en la
+% versión sin acordes:  \ifchordedbeforeplain\chordson\fi
+\newif\ifchordedbeforeplain
 \newcommand{\cancionero@plainon}{%
     \ifchorded
-        \cancionero@waschordedtrue
+        \chordedbeforeplaintrue
         \vspace{\plainversesep}%
     \else
-        \cancionero@waschordedfalse
+        \chordedbeforeplainfalse
     \fi
     \chordsoff
 }
 \newcommand{\cancionero@plainoff}{%
-    \ifcancionero@waschorded\chordson\fi
+    \ifchordedbeforeplain\chordson\fi
 }
 \newcommand{\beginplainverse}{\cancionero@plainon\beginverse}
 \newcommand{\beginplainchorus}{\cancionero@plainon\beginchorus}
