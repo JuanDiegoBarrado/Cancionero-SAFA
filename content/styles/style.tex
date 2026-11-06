@@ -1,0 +1,87 @@
+% =============================================================================
+%  ESTILO GENERAL DEL CANCIONERO
+% -----------------------------------------------------------------------------
+%  Parámetros de apariencia editables. Se aplican a todo el documento.
+%  Cada listado de canciones tiene su propio fichero style_<lista>.tex, que se
+%  carga dentro de su sección y sobrescribe aquí solo lo que cambie.
+%
+%  Los comandos de canciones son los del paquete "songs" sin renombrar:
+%  su documentación (texdoc songs) explica todas las opciones disponibles.
+% =============================================================================
+
+
+%% ---- Página -----------------------------------------------------------------
+\geometry{top=2.5cm, bottom=2.5cm, left=1cm, right=1cm}  % márgenes
+\pagestyle{plain}
+\setlength{\parskip}{0.35cm}            % espacio entre párrafos
+\setlength{\parindent}{0cm}             % sangría
+\clubpenalty=10000                      % evitar líneas huérfanas
+\widowpenalty=10000                     % evitar líneas viudas
+
+
+%% ---- Títulos de partes, capítulos y secciones -------------------------------
+\titlespacing*{\part}{0pt}{0pt}{40pt}
+\titlespacing*{\chapter}{0pt}{0pt}{40pt}
+\titleformat{\chapter}[hang]{\normalfont\huge\bfseries}{}{0pt}{\Huge \uppercase{#1}}[\titlerule]
+\titleformat{\section}{\normalfont\Large\bfseries}{}{0pt}{\uppercase{#1}}
+\titleformat{\subsection}{\normalfont\large\bfseries}{}{0pt}{\uline{#1}}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{}{0pt}{#1}
+
+
+%% ---- Enlaces ----------------------------------------------------------------
+\hypersetup{
+    urlcolor=red,
+    linkcolor=blue,
+}
+
+
+%% ---- Índices de canciones ---------------------------------------------------
+\indexsongsas{canciones}{\thesongnum\ (Pag.\ \thepage)}     % formato de cada entrada: número (página)
+\indexsongsas{aclamaciones}{\thesongnum\ (Pag.\ \thepage)}
+\renewcommand{\idxtitlefont}{\large}    % letra de los títulos en el índice
+\renewcommand{\idxrefsfont}{\Large}     % letra de los números/páginas en el índice
+
+
+%% ---- Canciones: disposición -------------------------------------------------
+\columnsep=1cm                          % separación entre columnas (antes de \songcolumns)
+\songcolumns{2}                         % número de columnas
+\songpos{2}                             % criterio de colocación de canciones en la página (0-3)
+\setlength{\cbarwidth}{0pt}             % barra lateral de los estribillos (0 = sin barra)
+\setlength{\sbarheight}{0pt}            % línea separadora entre canciones (0 = sin línea)
+\noversenumbers                         % sin numeración de estrofas
+
+
+%% ---- Canciones: tipografía --------------------------------------------------
+\renewcommand{\lyricfont}{\fontspec{Arial}}     % letra de las canciones
+\renewcommand{\chorusfont}{\bf}                 % letra de los estribillos
+\newcommand{\songtitlecolor}{Blue}              % color del título de cada canción
+
+% Cabecera de cada canción: "N. Título", títulos alternativos y línea inferior
+\renewcommand\makeprelude{
+    \resettitles
+    \vspace{5pt}
+    {\Large\bfseries\color{\songtitlecolor}\thesongnum. \songtitle\par
+    \nexttitle\foreachtitle{(\songtitle)\par}}
+    \extendprelude
+    \rule{\dimexpr(\textwidth - \columnsep) / 2\relax}{0.5pt}\par
+}
+
+
+%% ---- Canciones: espaciado ---------------------------------------------------
+\versesep=16pt                          % separación entre estrofas
+\baselineadj=+8pt plus 1pt minus 0pt    % separación entre versos
+\renewcommand{\clineparams}{            % separación entre acorde y verso
+    \baselineskip=14pt
+    \lineskiplimit=1pt
+    \lineskip=1pt
+}
+
+
+%% ---- Acordes ----------------------------------------------------------------
+\MultiwordChords
+\renewcommand{\printchord}[1]{\color{Blue}\fontspec{Arial}\small #1}   % aspecto de los acordes
+\notenamesin{La}{Si}{Do}{Re}{Mi}{Fa}{Sol}       % nombres de notas usados en los ficheros
+\notenamesout{La}{Si}{Do}{Re}{Mi}{Fa}{Sol}      % nombres de notas que se imprimen
+\renewcommand{\sharpsymbol}{\#}
+\renewcommand{\capo}[1]{\textbf{Cejilla: #1}}   % texto de la indicación de cejilla
+\titleprefixword{}

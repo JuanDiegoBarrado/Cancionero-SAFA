@@ -1,5 +1,3 @@
-\input{content/settings/settings_global.tex}
-
 \showindex[2]{\color{Blue}\'Indice de canciones}{canciones}
 \showindex[2]{\color{Mahogany}\'Indice de aclamaciones}{aclamaciones}
 
@@ -8,7 +6,7 @@
 % Songlist: General
 \begin{songs}{canciones}
     \part{General}                                  % Include a first separate page to include on it an image to present the new songlist 
-    \input{content/settings/settings_general.tex}   % Include appearance settings for the list
+    \input{content/styles/style_general.tex}        % Overrides of style.tex for this list
     \input{content/songlists/list_general.tex}      % Include the ordered list of songs
     \setcounter{lastValue}{\thesongnum}             % Record which was songs' last number to start from there in the next songlist
 \end{songs}
@@ -17,7 +15,7 @@
 \begin{songs}{canciones}
     \setcounter{songnum}{\thelastValue}             % Start the numbering of songs from "\thelastValue" counter value
     \part{Misa}                                     % Include a first separate page to include on it an image to present the new songlist 
-    \input{content/settings/settings_mass.tex}      % Include appearance settings for the list
+    \input{content/styles/style_mass.tex}           % Overrides of style.tex for this list
     \input{content/songlists/list_mass.tex}         % Include the ordered list of songs
     \setcounter{lastValue}{\thesongnum}             % Record which was songs' last number to start from there in the next songlist
 \end{songs}
@@ -26,7 +24,7 @@
 \begin{songs}{canciones}
     \setcounter{songnum}{\thelastValue}             % Start the numbering of songs from "\thelastValue" counter value
     \part{Pascua}                                   % Include a first separate page to include on it an image to present the new songlist   
-    \input{content/settings/settings_easter.tex}    % Include appearance settings for the list
+    \input{content/styles/style_easter.tex}         % Overrides of style.tex for this list
     \input{content/songlists/list_easter.tex}       % Include the ordered list of songs
     \setcounter{lastValue}{\thesongnum}             % Record which was songs' last number to start from there in the next songlist
 \end{songs}
@@ -35,7 +33,7 @@
 \begin{songs}{canciones}
     \setcounter{songnum}{\thelastValue}             % Start the numbering of songs from "\thelastValue" counter value
     \part{Gabriel}                                  % Include a first separate page to include on it an image to present the new songlist  
-    \input{content/settings/settings_gabriel.tex}   % Include appearance settings for the list
+    \input{content/styles/style_gabriel.tex}        % Overrides of style.tex for this list
     \input{content/songlists/list_gabriel.tex}      % Include the ordered list of songs
     \setcounter{lastValue}{\thesongnum}             % Record which was songs' last number to start from there in the next songlist
 \end{songs}
@@ -44,7 +42,7 @@
 \begin{songs}{canciones}
     \setcounter{songnum}{\thelastValue}             % Start the numbering of songs from "\thelastValue" counter value
     \part{María}                                    % Include a first separate page to include on it an image to present the new songlist    
-    \input{content/settings/settings_mary.tex}      % Include appearance settings for the list
+    \input{content/styles/style_mary.tex}           % Overrides of style.tex for this list
     \input{content/songlists/list_mary.tex}         % Include the ordered list of songs
     \setcounter{lastValue}{\thesongnum}             % Record which was songs' last number to start from there in the next songlist
 \end{songs}
@@ -53,7 +51,7 @@
 \begin{songs}{canciones}
     \setcounter{songnum}{\thelastValue}             % Start the numbering of songs from "\thelastValue" counter value
     \part{Navidad}                                  % Include a first separate page to include on it an image to present the new songlist  
-    \input{content/settings/settings_xmas.tex}      % Include appearance settings for the list
+    \input{content/styles/style_xmas.tex}           % Overrides of style.tex for this list
     \input{content/songlists/list_xmas.tex}         % Include the ordered list of songs
     \setcounter{lastValue}{\thesongnum}             % Record which was songs' last number to start from there in the next songlist
 \end{songs}
@@ -62,6 +60,6 @@
 \begin{songs}{aclamaciones}
     \part{Aclamaciones}                             % Include a first separate page to include on it an image to present the new songlist 
     \renewcommand{\thesongnum}{A\arabic{songnum}}   % Change numbering to arabic format (AX. Title)
-    \input{content/settings/settings_worships.tex}  % Include appearance settings for the list
+    \input{content/styles/style_worships.tex}       % Overrides of style.tex for this list
     \input{content/songlists/list_worships.tex}     % Include the ordered list of songs
 \end{songs}
