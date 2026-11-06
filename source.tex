@@ -37,9 +37,9 @@
 
 % Paquete del cancionero en sí
 \usepackage[chorded]{songs}
-\newindex{canciones}{idxfile}									% Esto debe hacerse aquí para el índice (nombrevariable, nombrearchivo)
+\newindex{canciones}{cancionesindexfile}						% Esto debe hacerse aquí para el índice (nombrevariable, nombrearchivo)
 \indexsongsas{canciones}{\thesongnum\ (Pag.\ \thepage)}			% Formatea la apriencia del índice: número de canción (página)
-\newindex{aclamaciones}{idxfile2}								% Esto debe hacerse aquí para el índice (nombrevariable, nombrearchivo)
+\newindex{aclamaciones}{aclamacionesindexfile}					% Esto debe hacerse aquí para el índice (nombrevariable, nombrearchivo)
 \indexsongsas{aclamaciones}{\thesongnum\ (Pag.\ \thepage)}		% Formatea la apriencia del índice: número de canción (página)
 % Añadir enlaces al indice de canciones
 \renewcommand{\songtarget}[2]{
@@ -60,19 +60,17 @@
 	% Title
 	\maketitle
 	%\tableofcontents
-	%\renewcommand{\songsection}{\section}
 
 	% Frontmatter
 	\frontmatter
 	\setlength{\parindent}{0cm} % edicion de sangría
-	\input{tex/frontmatter.tex}
+	\input{content/frontmatter.tex}
 
 	% Mainmatter
 	\mainmatter
-	%\chapter{Canciones}
-	\input{tex/mainmatter.tex}	
+	\input{content/mainmatter.tex}	
 
 	% Endmatter
-	\input{tex/backmatter.tex}
+	\input{content/backmatter.tex}
 
 \end{document}
