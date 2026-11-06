@@ -1,0 +1,47 @@
+% =============================================================================
+%  cancionero.sty
+% -----------------------------------------------------------------------------
+%  Macros propias del cancionero (lo que NO viene del paquete "songs").
+%
+%  - Parámetros de estilo: se definen aquí con un valor por defecto. Para
+%    cambiarlos, NO se edita este fichero: se usa \renewcommand en
+%    content/styles/style.tex (o en el style_<lista>.tex de un listado).
+%  - Macros para usar dentro de las canciones.
+%  - Funcionamiento interno: no hace falta tocarlo para cambiar la apariencia.
+% =============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{cancionero}[2026/11/06 Macros del Cancionero Pastoral SAFA]
+
+\RequirePackage{xcolor}
+\RequirePackage{hyperref}
+\RequirePackage{songs}
+
+
+%% ---- Parámetros de estilo (valores por defecto) -----------------------------
+\newcommand{\songtitlecolor}{black}     % color del título de cada canción
+
+
+%% ---- Macros para usar dentro de las canciones -------------------------------
+\newcommand{\juandioff}{
+    \vspace{16pt}
+    \chordsoff
+}
+\newcommand{\juandion}{
+    \chordson
+}
+
+
+%% ---- Funcionamiento interno -------------------------------------------------
+% Enlaces desde los índices hasta cada canción
+\renewcommand{\songtarget}[2]{
+	\typeout{SONGTARGET: param1 = #1 , param2 = #2}%
+	\hypertarget{#2.1}{\relax}
+}
+\renewcommand{\songlink}[2]{
+	\typeout{SONGLINK: param1 = #1 , param2 = #2}%
+	\hyperlink{#1}{#2}
+}
+
+% Guarda el último número de canción de un listado para que el siguiente
+% continúe la numeración desde ahí
+\newcounter{lastValue}

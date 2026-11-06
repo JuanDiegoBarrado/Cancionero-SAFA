@@ -19,24 +19,9 @@
 \usepackage[chorded]{songs}
 \newindex{canciones}{cancionesindexfile}						% Esto debe hacerse aquí para el índice (nombrevariable, nombrearchivo)
 \newindex{aclamaciones}{aclamacionesindexfile}					% Esto debe hacerse aquí para el índice (nombrevariable, nombrearchivo)
-% Añadir enlaces al indice de canciones
-\renewcommand{\songtarget}[2]{
-	\typeout{SONGTARGET: param1 = #1 , param2 = #2}%
-	\hypertarget{#2.1}{\relax}
-}
-\renewcommand{\songlink}[2]{
-	\typeout{SONGLINK: param1 = #1 , param2 = #2}%
-	\hyperlink{#1}{#2}
-}
 
-% Macros para usar dentro de las canciones
-\newcommand{\juandioff}{
-    \vspace{16pt}
-    \chordsoff
-}
-\newcommand{\juandion}{
-    \chordson
-}
+% Macros propias del cancionero
+\usepackage{cancionero}
 
 % Variables
 \newcommand{\mantaineremail}{\href{mailto:jdbarradodaganzo@gmail.com}{jdbarradodaganzo@gmail.com}}
