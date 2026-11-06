@@ -19,16 +19,33 @@
 
 %% ---- Parámetros de estilo (valores por defecto) -----------------------------
 \newcommand{\songtitlecolor}{black}     % color del título de cada canción
+\newlength{\plainversesep}              % espacio extra antes de una estrofa/estribillo
+\setlength{\plainversesep}{0pt}         %   sin acordes (compensa la línea de acordes que no tiene)
 
 
 %% ---- Macros para usar dentro de las canciones -------------------------------
-\newcommand{\juandioff}{
-    \vspace{16pt}
+% Estrofas y estribillos sin acordes. Se usan igual que \beginverse ...
+% \endverse y \beginchorus ... \endchorus (también \beginplainverse*), pero
+% sin imprimir los acordes de ese bloque. Al cerrar el bloque se restaura el
+% estado anterior: en la versión sin acordes del cancionero no los activa.
+\newif\ifcancionero@waschorded
+\newcommand{\cancionero@plainon}{%
+    \ifchorded
+        \cancionero@waschordedtrue
+        \vspace{\plainversesep}%
+    \else
+        \cancionero@waschordedfalse
+    \fi
     \chordsoff
 }
-\newcommand{\juandion}{
-    \chordson
+\newcommand{\cancionero@plainoff}{%
+    \ifcancionero@waschorded\chordson\fi
 }
+\newcommand{\beginplainverse}{\cancionero@plainon\beginverse}
+\newcommand{\beginplainchorus}{\cancionero@plainon\beginchorus}
+% (\newcommand no admite nombres que empiecen por \end, de ahí el \def)
+\def\endplainverse{\endverse\cancionero@plainoff}
+\def\endplainchorus{\endchorus\cancionero@plainoff}
 
 
 %% ---- Funcionamiento interno -------------------------------------------------
