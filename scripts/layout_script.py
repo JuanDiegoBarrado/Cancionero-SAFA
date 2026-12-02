@@ -1,23 +1,24 @@
 """
 Maquetado del cancionero: inserta las imágenes en el PDF compilado.
 
-Lee el PDF compilado en build/, coloca cada imagen según locations.json y
-guarda el resultado en la raíz del proyecto.
+Lee el PDF compilado (versión con acordes) en build/, coloca cada imagen según
+layout/locations.json y guarda el resultado en la raíz del proyecto.
+Se ejecuta con "make layout" o directamente con "python scripts/layout_script.py".
 
 Formato de locations.json: lista de entradas [página, [x, y, ancho, alto], imagen]
   - página: número de página del PDF (empezando en 1)
   - x, y:   esquina superior izquierda de la imagen, en puntos (1 pt = 1/72")
             medidos desde la esquina superior izquierda de la página
   - ancho, alto: tamaño de la imagen en puntos (A4 = 595 x 842 pt)
-  - imagen: ruta de la imagen relativa a esta carpeta (layout/)
+  - imagen: ruta de la imagen relativa a la carpeta layout/
 """
 import json
 from pathlib import Path
 
 import fitz  # PyMuPDF
 
-LAYOUT_DIR = Path(__file__).resolve().parent
-ROOT_DIR = LAYOUT_DIR.parent
+ROOT_DIR = Path(__file__).resolve().parent.parent
+LAYOUT_DIR = ROOT_DIR / "layout"
 
 INPUT_PDF = ROOT_DIR / "build" / "source.pdf"
 LOCATIONS_FILE = LAYOUT_DIR / "locations.json"

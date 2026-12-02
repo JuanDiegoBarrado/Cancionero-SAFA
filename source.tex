@@ -17,6 +17,11 @@
 
 % Paquete del cancionero en sí
 \usepackage[chorded]{songs}
+% Versión sin acordes: si \lyricsonly está definido antes de cargar este fichero,
+% se desactivan los acordes en todo el documento (equivale a cargar songs con la
+% opción [lyric]). "make lyrics" lo hace compilando un fichero auxiliar con
+%   \def\lyricsonly{}\input{source.tex}
+\ifdefined\lyricsonly \chordsoff \fi
 \newindex{canciones}{cancionesindexfile}						% Esto debe hacerse aquí para el índice (nombrevariable, nombrearchivo)
 \newindex{aclamaciones}{aclamacionesindexfile}					% Esto debe hacerse aquí para el índice (nombrevariable, nombrearchivo)
 
