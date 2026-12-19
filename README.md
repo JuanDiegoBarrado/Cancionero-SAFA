@@ -1,8 +1,21 @@
+<div align="center">
+
 # Cancionero Pastoral SAFA
 
-Cancionero de la familia SAFA: casi 300 canciones para eucaristías, celebraciones, convivencias y campamentos. Está escrito en LaTeX con el paquete [songs](https://songs.sourceforge.net) y pensado para que cualquiera de la pastoral pueda mantenerlo: cada canción, cada listado y cada estilo está en su propio fichero, así que para cambiar algo casi siempre basta con tocar un solo sitio.
+**Casi 300 canciones para eucaristías, celebraciones, convivencias y campamentos de la familia SAFA**
+
+[![Documentación](https://img.shields.io/badge/Documentaci%C3%B3n-web-1f6feb?logo=readthedocs&logoColor=white)](https://juandiegobarrado.github.io/Cancionero-SAFA/)
+[![LaTeX](https://img.shields.io/badge/LaTeX-XeLaTeX-008080?logo=latex&logoColor=white)](https://juandiegobarrado.github.io/Cancionero-SAFA/instalacion.html)
+[![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)](https://juandiegobarrado.github.io/Cancionero-SAFA/maquetado.html)
+[![Último cambio](https://img.shields.io/github/last-commit/JuanDiegoBarrado/Cancionero-SAFA/main?label=%C3%9Altimo%20cambio)](https://github.com/JuanDiegoBarrado/Cancionero-SAFA/commits/main)
+
+[Generar el cancionero](#generar-el-cancionero) · [Tareas habituales](#tareas-habituales) · [Documentación](https://juandiegobarrado.github.io/Cancionero-SAFA/) · [Proponer cambios](#proponer-cambios)
 
 ![Portada, índice, una página de canciones y la portada de un listado](docs/img/paginas.png)
+
+</div>
+
+Está escrito en LaTeX con el paquete [songs](https://songs.sourceforge.net) y pensado para que cualquiera de la pastoral pueda mantenerlo: cada canción, cada listado y cada estilo está en su propio fichero, así que para cambiar algo casi siempre basta con tocar un solo sitio.
 
 De los mismos ficheros salen dos versiones:
 
@@ -49,7 +62,8 @@ En Windows se ejecuta desde Git Bash, y el comando suele llamarse `gmake` o `min
 
 **Colocar las imágenes.** Edita `layout/locations.json` y ejecuta `make layout`. [Más detalles](docs/maquetado.md)
 
-> **Ojo con las imágenes.** Están colocadas a mano en los huecos que dejan las canciones. Si un cambio mueve las canciones, hay que revisar el maquetado a partir de esa página.
+> [!WARNING]
+> Las imágenes están colocadas a mano en los huecos que dejan las canciones. Si un cambio mueve las canciones, hay que revisar el maquetado a partir de esa página.
 
 ## Qué hay en cada sitio
 
@@ -72,6 +86,8 @@ En Windows se ejecuta desde Git Bash, y el comando suele llamarse `gmake` o `min
 ```
 
 ## Documentación
+
+Se puede leer en la [web del cancionero](https://juandiegobarrado.github.io/Cancionero-SAFA/), con menú y buscador, o aquí mismo:
 
 - [Instalación](docs/instalacion.md): qué instalar y cómo generar los PDF, también desde VS Code.
 - [Canciones](docs/canciones.md): añadir, quitar y escribir canciones.
