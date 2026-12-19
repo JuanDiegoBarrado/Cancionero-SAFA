@@ -1,0 +1,14 @@
+# Configuración de la web de documentación (GitHub Pages).
+# GitHub la genera sola a partir de los ficheros .md de esta carpeta.
+title: Cancionero SAFA
+description: Cómo usar y mantener el cancionero de la familia SAFA
+lang: es
+
+# Tema con menú lateral y buscador. La versión va fijada para que la web no cambie sola.
+remote_theme: just-the-docs/just-the-docs@v0.10.1
+plugins:
+  - jekyll-include-cache
+
+# Enlace al repositorio, arriba a la derecha.
+aux_links:
+  Ver en GitHub: https://github.com/JuanDiegoBarrado/Cancionero-SAFA

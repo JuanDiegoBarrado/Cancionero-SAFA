@@ -157,7 +157,8 @@
 % Nombres de las notas, en el orden A B C D E F G del cifrado americano:
 %   \notenamesin  -> cómo están escritas en los ficheros de canciones.
 %   \notenamesout -> cómo se imprimen.
-% Al ser iguales no se traduce nada, pero así "songs" reconoce los nombres en español como notas (necesario, p. ej., para transponer o para dibujar sostenidos y bemoles tras la nota). Para escribir las canciones en cifrado americano e imprimirlas en español: \notenamesin{A}{B}{C}{D}{E}{F}{G}.
+% Ojo: "songs" solo reconoce como notas los nombres escritos en mayúsculas (LA, SI, DO...). Los acordes de este cancionero se escriben La, Si, Do..., así que cada acorde se imprime tal como está escrito: ni cambiar \notenamesout ni usar \transpose tiene efecto sobre ellos.
+% Para copiar una canción en cifrado americano e imprimirla en español no se tocan estas líneas: se escribe \notenamesin{A}{B}{C}{D}{E}{F}{G} dentro de esa canción, antes del primer acorde. En esa canción \transpose sí funciona.
 \notenamesin{La}{Si}{Do}{Re}{Mi}{Fa}{Sol}
 \notenamesout{La}{Si}{Do}{Re}{Mi}{Fa}{Sol}
 % Símbolo del sostenido. Por defecto "songs" pone un # pequeño elevado; aquí se usa un # normal, a la altura del texto.
