@@ -163,5 +163,5 @@
 \notenamesout{La}{Si}{Do}{Re}{Mi}{Fa}{Sol}
 % Símbolo del sostenido. Por defecto "songs" pone un # pequeño elevado; aquí se usa un # normal, a la altura del texto.
 \renewcommand{\sharpsymbol}{\#}
-% Texto que imprime \capo{N} en una canción. Por defecto "songs" pone "capo N".
-\renewcommand{\capo}[1]{\textbf{Cejilla: #1}}
+% Texto que imprime \capo{N} en una canción. Por defecto "songs" pone "capo N". Con \ifchorded solo sale en la versión con acordes.
+\renewcommand{\capo}[1]{\ifchorded\textbf{Cejilla: #1}\fi}

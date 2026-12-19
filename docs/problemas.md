@@ -50,7 +50,7 @@ Debajo suele aparecer `l.` seguido del número de la línea en la que se ha para
 
 **Dos palabras salen juntas en la versión sin acordes.** El espacio está detrás del acorde en lugar de delante. Mira [Acordes](canciones.md#acordes).
 
-**En la versión sin acordes aparece "Intro" o la cejilla.** Ponlo entre `\ifchorded` y `\fi`, como se explica en [Cejilla, intros y partes instrumentales](canciones.md#cejilla-intros-y-partes-instrumentales).
+**En la versión sin acordes aparece "Intro" suelto o un hueco al principio de una canción.** Pon esa estrofa entre `\ifchorded` y `\fi`, como se explica en [Cejilla, intros y partes instrumentales](canciones.md#cejilla-intros-y-partes-instrumentales).
 
 **`\transpose` no cambia los acordes.** Solo funciona en canciones escritas en cifrado americano. Mira [Cambiar de tono](canciones.md#cambiar-de-tono).
 

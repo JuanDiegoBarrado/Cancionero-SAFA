@@ -120,12 +120,13 @@ Con la segunda forma, la versión sin acordes junta las dos palabras: "vozmi".
 
 ### Cejilla, intros y partes instrumentales
 
-Lo que solo interesa a quien toca se pone entre `\ifchorded` y `\fi`, para que no salga en la versión sin acordes:
+La cejilla se indica con `\capo`. Las intros y las partes instrumentales se ponen en su propia estrofa, entre `\ifchorded` y `\fi`:
 
 ```text
 \beginsong{Canción de ejemplo \\ Otro nombre}[by={Coro de la SAFA}]
-    \ifchorded
     \capo{2}
+
+    \ifchorded
     \beginverse
         {\nolyrics Intro: \[Do] \[Sol] \[Lam] \[Fa]}
     \endverse
@@ -136,7 +137,9 @@ Lo que solo interesa a quien toca se pone entre `\ifchorded` y `\fi`, para que n
         ...
 ```
 
-`\capo{2}` imprime "Cejilla: 2". `\nolyrics` hace que los acordes salgan en la misma línea que el texto en lugar de por encima; las llaves que lo rodean indican hasta dónde llega.
+- `\capo{2}` imprime "Cejilla: 2", solo en la versión con acordes.
+- `\ifchorded` y `\fi` hacen que lo que hay entre ellos salga solo en la versión con acordes. Sin ellos, en la otra versión quedaría la palabra "Intro" suelta o una estrofa vacía.
+- `\nolyrics` hace que los acordes salgan en la misma línea que el texto en lugar de por encima; las llaves que lo rodean indican hasta dónde llega.
 
 El resultado, en las dos versiones:
 
