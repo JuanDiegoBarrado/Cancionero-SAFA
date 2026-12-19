@@ -1,0 +1,97 @@
+% Indices: print every index of songs created
+\showindex[2]{\songindexformat\'Indice de canciones}{canciones}
+\showindex[2]{\worshipindexformat\'Indice de aclamaciones}{aclamaciones}
+
+% Songlist: General
+\begin{songs}{canciones}
+    % First separate page to include on it an image to present the new songlist
+    \part{General}
+    % Overrides of style.tex for this list
+    \input{content/styles/style_general.tex}
+    % Include the ordered list of songs
+    \input{content/songlists/list_general.tex}
+    % Record which was songs' last number to start from there in the next songlist
+    \setcounter{lastValue}{\thesongnum}
+\end{songs}
+
+% Songlist: Misa
+\begin{songs}{canciones}
+    % Start the numbering of songs from "\thelastValue" counter value
+    \setcounter{songnum}{\thelastValue}
+    % First separate page to include on it an image to present the new songlist
+    \part{Misa}
+    % Overrides of style.tex for this list
+    \input{content/styles/style_mass.tex}
+    % Include the ordered list of songs
+    \input{content/songlists/list_mass.tex}
+    % Record which was songs' last number to start from there in the next songlist
+    \setcounter{lastValue}{\thesongnum}
+\end{songs}
+
+% Songlist: Pascua
+\begin{songs}{canciones}
+    % Start the numbering of songs from "\thelastValue" counter value
+    \setcounter{songnum}{\thelastValue}
+    % First separate page to include on it an image to present the new songlist
+    \part{Pascua}
+    % Overrides of style.tex for this list
+    \input{content/styles/style_easter.tex}
+    % Include the ordered list of songs
+    \input{content/songlists/list_easter.tex}
+    % Record which was songs' last number to start from there in the next songlist
+    \setcounter{lastValue}{\thesongnum}
+\end{songs}
+
+% Songlist: Gabriel
+\begin{songs}{canciones}
+    % Start the numbering of songs from "\thelastValue" counter value
+    \setcounter{songnum}{\thelastValue}
+    % First separate page to include on it an image to present the new songlist
+    \part{Gabriel}
+    % Overrides of style.tex for this list
+    \input{content/styles/style_gabriel.tex}
+    % Include the ordered list of songs
+    \input{content/songlists/list_gabriel.tex}
+    % Record which was songs' last number to start from there in the next songlist
+    \setcounter{lastValue}{\thesongnum}
+\end{songs}
+
+% Songlist: María
+\begin{songs}{canciones}
+    % Start the numbering of songs from "\thelastValue" counter value
+    \setcounter{songnum}{\thelastValue}
+    % First separate page to include on it an image to present the new songlist
+    \part{María}
+    % Overrides of style.tex for this list
+    \input{content/styles/style_mary.tex}
+    % Include the ordered list of songs
+    \input{content/songlists/list_mary.tex}
+    % Record which was songs' last number to start from there in the next songlist
+    \setcounter{lastValue}{\thesongnum}
+\end{songs}
+
+% Songlist: Navidad
+\begin{songs}{canciones}
+    % Start the numbering of songs from "\thelastValue" counter value
+    \setcounter{songnum}{\thelastValue}
+    % First separate page to include on it an image to present the new songlist
+    \part{Navidad}
+    % Overrides of style.tex for this list
+    \input{content/styles/style_xmas.tex}
+    % Include the ordered list of songs
+    \input{content/songlists/list_xmas.tex}
+    % Record which was songs' last number to start from there in the next songlist
+    \setcounter{lastValue}{\thesongnum}
+\end{songs}
+
+% Songlist: Aclamaciones
+\begin{songs}{aclamaciones}
+    % First separate page to include on it an image to present the new songlist
+    \part{Aclamaciones}
+    % Change numbering to arabic format (AX. Title)
+    \renewcommand{\thesongnum}{A\arabic{songnum}}
+    % Overrides of style.tex for this list
+    \input{content/styles/style_worships.tex}
+    % Include the ordered list of songs
+    \input{content/songlists/list_worships.tex}
+\end{songs}

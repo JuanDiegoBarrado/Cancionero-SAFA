@@ -19,7 +19,7 @@
                 "-xelatex",
                 "-interaction=nonstopmode",
                 "-synctex=1",
-                "-outdir=./build/",	// compilation files folder
+                "-outdir=./build/",	            // compilation files folder
                 "%DOC%"
             ]
         },
@@ -27,18 +27,18 @@
             "name": "canciones",
             "command": "texlua",
             "args": [
-                "%DIR%/scripts/songidx.lua", // copia local parcheada (pliega tildes al ordenar/agrupar el índice)
-                "%DIR%/build/idxfile.sxd", // this is the name of the index file
-                "%DIR%/build/idxfile.sbx"	 // this is the name of the index file
+                "%DIR%/scripts/songidx.lua",                // copia local parcheada (pliega tildes al ordenar/agrupar el índice)
+                "%DIR%/build/cancionesindexfile.sxd",       // this is the name of the index file
+                "%DIR%/build/cancionesindexfile.sbx"	    // this is the name of the index file
             ]
         },
 		{
             "name": "aclamaciones",
             "command": "texlua",
             "args": [
-                "%DIR%/scripts/songidx.lua", // copia local parcheada (pliega tildes al ordenar/agrupar el índice)
-                "%DIR%/build/idxfile2.sxd", // this is the name of the index file
-                "%DIR%/build/idxfile2.sbx"	 // this is the name of the index file
+                "%DIR%/scripts/songidx.lua",                // copia local parcheada (pliega tildes al ordenar/agrupar el índice)
+                "%DIR%/build/aclamacionesindexfile.sxd",    // this is the name of the index file
+                "%DIR%/build/aclamacionesindexfile.sbx"	    // this is the name of the index file
             ]
         }
     ]
