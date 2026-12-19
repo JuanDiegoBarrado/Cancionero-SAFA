@@ -84,11 +84,48 @@ Cierra los PDF antes de volver a generarlos si los tienes abiertos en un program
 
 ## Trabajar con VS Code
 
-El repositorio ya trae la configuración para la extensión **LaTeX Workshop**:
+Se puede compilar desde el propio editor con la extensión **LaTeX Workshop**. Solo hay que configurarla la primera vez:
 
 1. Instala VS Code y la extensión LaTeX Workshop.
-2. Abre la carpeta del cancionero y, dentro, el fichero `source.tex`.
-3. Pulsa `Ctrl+Alt+B` para compilar y `Ctrl+Alt+V` para ver el PDF.
+2. En la carpeta del cancionero, crea el fichero `.vscode/settings.json` con este contenido:
+
+   ```json
+   {
+       "latex-workshop.latex.autoBuild.run": "never",
+       "latex-workshop.latex.recipe.default": "xelatex (with index)",
+       "latex-workshop.latex.recipes": [
+           {
+               "name": "xelatex (with index)",
+               "tools": ["xelatexmk", "canciones", "aclamaciones", "xelatexmk"]
+           },
+           {
+               "name": "xelatex",
+               "tools": ["xelatexmk"]
+           }
+       ],
+       "latex-workshop.latex.tools": [
+           {
+               "name": "xelatexmk",
+               "command": "latexmk",
+               "args": ["-xelatex", "-interaction=nonstopmode", "-synctex=1", "-outdir=./build/", "%DOC%"]
+           },
+           {
+               "name": "canciones",
+               "command": "texlua",
+               "args": ["%DIR%/scripts/songidx.lua", "%DIR%/build/cancionesindexfile.sxd", "%DIR%/build/cancionesindexfile.sbx"]
+           },
+           {
+               "name": "aclamaciones",
+               "command": "texlua",
+               "args": ["%DIR%/scripts/songidx.lua", "%DIR%/build/aclamacionesindexfile.sxd", "%DIR%/build/aclamacionesindexfile.sbx"]
+           }
+       ]
+   }
+   ```
+
+   Es una configuración personal: git la ignora y no se sube al repositorio.
+3. Abre la carpeta del cancionero en VS Code y, dentro, el fichero `source.tex`.
+4. Pulsa `Ctrl+Alt+B` para compilar y `Ctrl+Alt+V` para ver el PDF.
 
 Esto genera `build/source.pdf`, la versión con acordes y sin imágenes. Para las otras hay que usar `make`.
 

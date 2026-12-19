@@ -145,4 +145,4 @@ INDEXES := cancionesindexfile aclamacionesindexfile advientoindexfile
 \end{songs}
 ```
 
-Para compilar desde VS Code hay que añadir además el índice en `.vscode/settings.json`, copiando lo que ya hay para `aclamaciones`.
+Para compilar desde VS Code hay que añadir además el índice en tu `.vscode/settings.json` ([cómo se crea](instalacion.md#trabajar-con-vs-code)): copia el bloque `aclamaciones` de `tools` con el nombre del índice nuevo y añade ese nombre a la receta.
