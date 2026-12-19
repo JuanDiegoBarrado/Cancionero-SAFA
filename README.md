@@ -7,6 +7,7 @@
 [![Documentación](https://img.shields.io/badge/Documentaci%C3%B3n-web-1f6feb?logo=readthedocs&logoColor=white)](https://juandiegobarrado.github.io/Cancionero-SAFA/)
 [![LaTeX](https://img.shields.io/badge/LaTeX-XeLaTeX-008080?logo=latex&logoColor=white)](https://juandiegobarrado.github.io/Cancionero-SAFA/instalacion.html)
 [![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)](https://juandiegobarrado.github.io/Cancionero-SAFA/maquetado.html)
+[![Licencia](https://img.shields.io/badge/Licencia-GPL%20v3-blue)](LICENSE)
 [![Último cambio](https://img.shields.io/github/last-commit/JuanDiegoBarrado/Cancionero-SAFA/main?label=%C3%9Altimo%20cambio)](https://github.com/JuanDiegoBarrado/Cancionero-SAFA/commits/main)
 
 [Generar el cancionero](#generar-el-cancionero) · [Tareas habituales](#tareas-habituales) · [Documentación](https://juandiegobarrado.github.io/Cancionero-SAFA/) · [Proponer cambios](#proponer-cambios)
@@ -82,7 +83,8 @@ En Windows se ejecuta desde Git Bash, y el comando suele llamarse `gmake` o `min
 │   ├── images/              Portadas e imágenes
 │   └── locations.json       Página, posición y tamaño de cada imagen
 ├── scripts/                 Generación de los índices y colocación de las imágenes
-└── docs/                    Documentación
+├── docs/                    Documentación
+└── LICENSE                  Licencia del código (GPL v3)
 ```
 
 ## Documentación
@@ -100,3 +102,11 @@ Se puede leer en la [web del cancionero](https://juandiegobarrado.github.io/Canc
 ## Proponer cambios
 
 Si falta una canción o hay algo mal, abre un [issue](https://github.com/JuanDiegoBarrado/Cancionero-SAFA/issues) o escribe al correo que aparece en las últimas páginas del cancionero.
+
+## Licencia
+
+El código y la documentación de este repositorio (los ficheros de LaTeX que dan forma al cancionero, los scripts, el `Makefile` y `docs/`) se publican bajo la [licencia GPL, versión 3](LICENSE) o posterior: puedes usarlos, modificarlos y compartirlos, siempre que lo que distribuyas a partir de ellos mantenga la misma licencia.
+
+Esta licencia **no cubre** las canciones (`content/songs/`) ni las imágenes (`layout/images/`, también cuando aparecen en las capturas de la documentación). Los derechos son de sus autores, y se incluyen aquí solo para el uso de la pastoral.
+
+`scripts/songidx.lua` es una versión modificada del programa del mismo nombre del paquete [songs](https://songs.sourceforge.net), de Kevin W. Hamlen, publicado bajo la GPL, versión 2 o posterior. `docs/songs.pdf` es el manual de ese paquete.
