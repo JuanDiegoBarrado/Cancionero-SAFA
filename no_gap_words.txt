@@ -1,0 +1,2 @@
+Detectado al escribir la documentación:
+ [ ] Versión sin acordes, palabras pegadas: 26 sitios en 18 canciones donde el espacio está detrás del acorde (voz\[Mim] mi) en lugar de delante (voz \[Mim]mi). Canciones: Es el Señor, Vida en abundancia, Tan solo he venido, Mueve los pies, Creo en ti, Baja a Dios, Bonum est confidere, Evangelio, Que tu palabra nos cambie, Oración del pobre, A ti que estás sentado, Como hermanos, Pescador de hombres, Jesús está en ti, Noé, Adelante, Océanos, Deja que en tu vida cante Él.

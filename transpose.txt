@@ -1,0 +1,147 @@
+================================================================================
+ TRANSPONER CANCIONES (\transpose) CON LOS ACORDES EN ESPAÑOL
+================================================================================
+ Estado: diseñado y probado en una copia del cancionero (19/12/2026). NO está aplicado en el proyecto.
+
+
+--------------------------------------------------------------------------------
+ 1. EL PROBLEMA
+--------------------------------------------------------------------------------
+ \transpose{2}, escrito dentro de una canción, debería subir dos semitonos los acordes que van detrás. Con los acordes en español (Do, Re, Mi...) no hace nada.
+
+ Para cada acorde, "songs" separa el nombre de la nota del resto, sube la nota y vuelve a pegar el resto: Solm -> Sol + m -> La + m -> Lam. Lo que falla es separar la nota. "songs" está pensado para notas en mayúsculas (C, SOL), y su regla es: "en cuanto aparece una minúscula, el nombre ha terminado".
+
+   Acorde | Nombre que lee | Resto | ¿Es una nota?
+   -------+----------------+-------+------------------------------------------
+   Cm     | C              | m     | Sí
+   SOLm   | SOL            | m     | Sí
+   Solm   | S              | olm   | No, así que lo imprime sin cambiar
+
+ Canciones afectadas ahora mismo: "Norte y Sur" (19b9420) y "Padre Nuestro Nazaret" (05742c1). Llevan \transpose{2} en el último estribillo, pero se imprime sin subir.
+
+
+--------------------------------------------------------------------------------
+ 2. LAS DOS OPCIONES
+--------------------------------------------------------------------------------
+ Opción 1 (la elegida): cambiar la regla con la que "songs" lee las notas para que entienda La, Si, Do, Re, Mi, Fa y Sol. Se hace una vez, en cancionero.sty, y funciona en todas las canciones sin reescribir acordes.
+
+ Opción 2 (descartada): poner \notenamesin en mayúsculas en style.tex y escribir en mayúsculas (\[FA], \[SOL], \[LAm]) los acordes de cada canción que se quiera transponer. No toca el interior de "songs", pero obliga a reescribir canciones.
+
+
+--------------------------------------------------------------------------------
+ 3. CÓMO FUNCIONA LA OPCIÓN 1
+--------------------------------------------------------------------------------
+ LEER LA NOTA. La regla nueva es: "sigue leyendo mientras lo que llevas sea el comienzo de La, Si, Do, Re, Mi, Fa o Sol". Con Solm:
+   S     "Sol" empieza así: sigue.
+   So    Sigue.
+   Sol   Sigue.
+   Solm  Ninguna nota empieza así: la nota es Sol y el resto es m.
+ A partir de ahí, "songs" hace lo de siempre.
+
+ SOSTENIDOS Y BEMOLES. "songs" numera las 12 notas (La = 0, La# = 1, Si = 2, Do = 3...). El sostenido suma 1, el bemol resta 1 y \transpose{2} suma 2. Así, La# y Sib son la misma posición, y los dos suben a Do.
+   #   Ya funciona: no es una letra, así que corta el nombre de la nota, y "songs" sabe que suma 1.
+   &   Ya funciona: es como "songs" escribe el bemol.
+   b   Hay que añadirlo, porque para "songs" es una letra más. Regla: si lo leído es exactamente una nota y lo siguiente es una b, es un bemol. Así, la b de Sib cuenta como bemol, pero la de Do7b5 no. Sin esto, Sib subiría a Do#b en lugar de a Do.
+
+ ELEGIR ENTRE SOSTENIDO Y BEMOL. Al transponer, una misma posición se puede escribir La# o Sib. "songs" lo decide según el primer acorde que transpone y usa lo mismo en el resto:
+
+   Acordes        | Se escribe                | Sale
+   ---------------+---------------------------+------------------
+   Do Sol Lam Fa  | \transpose{-2}            | Sib Fa Solm Mib
+   Do Sol Lam Fa  | \transpose{4}             | Mi Si Do#m La
+   Do Re Sol Mim  | \transpose{1}             | Do# Re# Sol# Fam
+   Do Re Sol Mim  | \transpose{1}\preferflats | Reb Mib Lab Fam
+
+ Puede fallar si el primer acorde no es el del tono de la canción, como en la tercera fila. Entonces se fuerza con \preferflats (bemoles) o \prefersharps (sostenidos), siempre detrás de \transpose.
+
+ IMPRIMIR EL BEMOL. "songs" imprime los bemoles que calcula con su símbolo (Si♭), mientras que casi todas las canciones usan la letra (Sib). Se unifica redefiniendo \flatsymbol. No basta con \renewcommand{\flatsymbol}{b}: "songs" usa ese símbolo para calcular el alto de la línea de acordes, y cambiarlo recoloca todo el cancionero. El \vphantom conserva el alto del símbolo original.
+
+
+--------------------------------------------------------------------------------
+ 4. CÓDIGO
+--------------------------------------------------------------------------------
+ En cancionero.sty, al final (bloque 3, "Funcionamiento interno"):
+
+% Transponer (\transpose) con los nombres de las notas en español.
+% "songs" lee cada acorde letra a letra y da por terminado el nombre de la nota en la primera minúscula, así que de "Solm" lee "S" y no lo reconoce. Aquí se cambia esa regla: se sigue leyendo mientras lo leído sea el comienzo de una de las notas de \notenamesin.
+%   \cancionero@ifnote{texto}{sí}{no}: ¿alguna nota empieza por "texto"? Con "texto|", ¿es exactamente una nota?
+\newcommand{\cancionero@ifnote}[1]{%
+    \edef\cancionero@temp{{|#1}{|\notenameA|\notenameB|\notenameC|\notenameD|\notenameE|\notenameF|\notenameG|}}%
+    \expandafter\in@\cancionero@temp
+    \ifin@ \expandafter\@firstoftwo \else \expandafter\@secondoftwo \fi
+}
+% \SB@trnotestep se ejecuta con cada letra que sigue al comienzo de una nota: #1 = letra siguiente, \SB@temp = lo leído hasta ahora.
+\renewcommand{\SB@trnotestep}[1]{%
+    \cancionero@ifnote{\SB@temp#1}{%
+        % Sigue siendo el comienzo de una nota: se añade la letra y se sigue leyendo.
+        \SB@app\def\SB@temp{#1}%
+        \SB@trscan
+    }{%
+        % El nombre ha terminado: sin alteración (0)...
+        \def\cancionero@next{\SB@cnt\z@ \SB@trtrans#1}%
+        % ...salvo que se esté transponiendo y venga una b tras una nota completa (-1).
+        \ifnum\SB@transposefactor=\z@\else \if b#1%
+            \cancionero@ifnote{\SB@temp|}{\def\cancionero@next{\SB@cnt\m@ne \SB@tracc#1}}{}%
+        \fi\fi
+        \cancionero@next
+    }%
+}
+
+ En content/styles/style.tex, debajo de \sharpsymbol:
+
+% Símbolo del bemol. Por defecto "songs" pone ♭; aquí se usa una b, como en el resto de acordes. \vphantom conserva el alto del símbolo original: "songs" lo usa para calcular el alto de la línea de acordes y, si cambiara, se recolocaría todo el cancionero.
+\let\originalflatsymbol\flatsymbol
+\renewcommand{\flatsymbol}{b\vphantom{\originalflatsymbol}}
+
+
+--------------------------------------------------------------------------------
+ 5. CÓMO SE USARÍA EN UNA CANCIÓN
+--------------------------------------------------------------------------------
+ Los acordes se escriben igual que ahora. Para que el último estribillo suba un tono:
+
+    \transpose{2}
+    \beginchorus
+        IRÉ VO\[Fa]LANDO HAS\[Sol]TA TU \[Do]PUEBLO,\[Lam]
+    \endchorus
+
+ - El número son semitonos: 1 = medio tono, 2 = un tono. En negativo, baja.
+ - Afecta hasta el final de la canción, aunque detrás se pongan llaves (\transpose{2}{...}). Para volver al tono original se escribe \transpose{-2}: los valores se suman.
+ - Los acordes mal escritos no se reconocen y se quedan sin subir (ver el punto 7).
+
+
+--------------------------------------------------------------------------------
+ 6. PASOS PARA APLICARLO
+--------------------------------------------------------------------------------
+ [ ] Guardar una copia del cancionero.pdf actual para comparar.
+ [ ] Pegar los dos trozos de código del punto 4.
+ [ ] style.tex: cambiar el comentario "Ojo" de \notenamesin, que dice que \transpose no funciona con los acordes en español.
+ [ ] docs/canciones.md: apartado "Cambiar de tono" (ahora dice que solo funciona en cifrado americano), con \preferflats y \prefersharps; y la fila "Bemol" de la tabla de acordes, porque \[Si&] pasaría a imprimirse Sib.
+ [ ] docs/problemas.md: entrada "\transpose no cambia los acordes".
+ [ ] docs/funcionamiento.md: añadir el cambio a la lista de lo que hace cancionero.sty.
+ [ ] Compilar y comparar con la copia. Solo deben cambiar:
+     - Norte y Sur, último estribillo: Fa Sol Do Lam -> Sol La Re Sim.
+     - Padre Nuestro Nazaret, último estribillo: Re Fa Sol Sim La Si -> Mi Sol La Do#m Si Do#.
+     - Los 16 acordes escritos \[Si&] en Eli Eli (12), Que tu palabra nos cambie (2) y Oración del pobre (2): de Si♭ a Sib, sin que se mueva nada.
+
+
+--------------------------------------------------------------------------------
+ 7. PRUEBAS HECHAS Y AVISOS
+--------------------------------------------------------------------------------
+ - Las 7 notas solas y con #, b y &, con distintos finales (m, 7, m7, maj7, sus4, 7b5, dim) y con bajo (La/Do#), de -11 a +11 semitonos: 1.317 acordes, ningún fallo.
+ - Los 169 acordes distintos que usaba el cancionero en ese momento, a +2, -1 y +5: ningún fallo.
+ - Las canciones en cifrado americano (\notenamesin{A}{B}{C}{D}{E}{F}{G}) siguen funcionando, con y sin \transpose.
+ - Cancionero completo con acordes: 154 páginas antes y después, y solo cambia lo indicado en el punto 6.
+
+ Riesgo: \SB@trnotestep y las demás macros \SB@... son internas de "songs". Está probado con la versión 3.1 (12/09/2018). Si se actualiza el paquete y \transpose deja de funcionar, hay que revisar este parche.
+
+ Acordes mal escritos, que no se transpondrían bien. No hace falta corregirlos para aplicar el parche, solo si se transpone la canción:
+   \[mim] ........... Hemos oído (5abe73f)
+   \[la] ............ La Virgen sueña caminos (c815b5c)
+   \[Fqam] .......... Blanca Navidad (5d87c25)
+   \[R7] ............ Dime Niño (c8ea13f)
+   \[Ra] ............ Aleluya, cantad al Señor (ed3b8f0)
+   \[SOl] ........... Punto y Seguido (3d47f7c)
+   \[FA] ............ Noche (a514a8b)
+   \[RE] ............ Jesús está en ti (b15a5b5)
+   \[LA] ............ Hacia Belén (ea854a0)
+   \[Re7 (2ª SOL)] .. Bendigamos al Señor (e28f6c5)
