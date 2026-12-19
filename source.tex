@@ -11,19 +11,19 @@
 \usepackage{graphicx} \graphicspath{{./images/}}
 \usepackage[spanish]{babel}
 \usepackage{fontspec}
-\usepackage{ulem} % para poder subrayar entornos especiales como las secciones
+\usepackage{ulem}
 \usepackage[explicit]{titlesec}
 \usepackage[colorlinks=true]{hyperref}
 
 % Paquete del cancionero en sí
 \usepackage[chorded]{songs}
-% Versión sin acordes: si \lyricsonly está definido antes de cargar este fichero,
-% se desactivan los acordes en todo el documento (equivale a cargar songs con la
-% opción [lyric]). "make lyrics" lo hace compilando un fichero auxiliar con
+% Versión sin acordes: si \lyricsonly está definido antes de cargar este fichero, se desactivan los acordes en todo el documento (equivale a cargar songs con la opción [lyric]). "make lyrics" lo hace compilando un fichero auxiliar con
 %   \def\lyricsonly{}\input{source.tex}
 \ifdefined\lyricsonly \chordsoff \fi
-\newindex{canciones}{cancionesindexfile}						% Esto debe hacerse aquí para el índice (nombrevariable, nombrearchivo)
-\newindex{aclamaciones}{aclamacionesindexfile}					% Esto debe hacerse aquí para el índice (nombrevariable, nombrearchivo)
+
+% Definición de los índices de canciones (nombre variable, nombre archivo)
+\newindex{canciones}{cancionesindexfile}
+\newindex{aclamaciones}{aclamacionesindexfile}
 
 % Macros propias del cancionero
 \usepackage{cancionero}
@@ -49,5 +49,4 @@
 
 	% Endmatter
 	\input{content/backmatter.tex}
-
 \end{document}
